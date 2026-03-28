@@ -1,0 +1,16 @@
+<h2>6. ตารางสูตรคูณ</h2>
+<input type="number" id="multiplier" placeholder="ใส่ตัวเลข">
+<button onclick="generateTable()">แสดงผล</button>
+<div id="result6"></div>
+
+<script>
+function generateTable() {
+    let n = document.getElementById('multiplier').value;
+    let output = "<ul>";
+    for (let i = 1; i <= 12; i++) {
+        output += `<li>${n} x ${i} = ${n * i}</li>`;
+    }
+    output += "</ul>";
+    document.getElementById('result6').innerHTML = output;
+}
+</script>

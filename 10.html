@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>FizzBuzz Minimal</title>
+    <style>
+        /* สไตล์แบบเรียบง่ายที่สุด */
+        body {
+            font-family: sans-serif;
+            text-align: center;
+            padding-top: 50px;
+            background-color: #ffffff;
+            color: #000000;
+        }
+        input {
+            padding: 5px;
+            border: 1px solid #000;
+            font-size: 16px;
+        }
+        button {
+            padding: 5px 15px;
+            border: 1px solid #000;
+            background: #fff;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:active {
+            background: #000;
+            color: #fff;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 30px;
+            font-weight: bold;
+            border-top: 1px solid #000;
+            display: inline-block;
+            padding: 10px 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>FizzBuzz (1-100)</h2>
+    
+    <input type="number" id="numInput" placeholder="ใส่เลข 1-100">
+    <button onclick="runFizzBuzz()">ตกลง</button>
+
+    <br><br>
+    
+    <div id="result">-</div>
+
+    <script>
+        function runFizzBuzz() {
+            const input = document.getElementById('numInput').value;
+            const display = document.getElementById('result');
+
+            // ตรวจสอบค่าว่างและช่วงตัวเลข
+            if (input === "" || input < 1 || input > 100) {
+                alert("กรุณากรอกเลข 1 ถึง 100");
+                return;
+            }
+
+            const n = parseInt(input);
+            let text = "";
+
+            // ลำดับการเช็คเงื่อนไข (สำคัญ)
+            if (n % 3 === 0 && n % 5 === 0) {
+                text = "FizzBuzz";
+            } 
+            else if (n % 3 === 0) {
+                text = "Fizz";
+            } 
+            else if (n % 5 === 0) {
+                text = "Buzz";
+            } 
+            else {
+                text = n;
+            }
+
+            display.innerText = text;
+        }
+    </script>
+
+</body>
+</html>

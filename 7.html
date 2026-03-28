@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>แปลงเวลา</title>
+</head>
+<body>
+
+    <h3>โปรแกรมแสดงเวลา</h3>
+    
+    ระบุเวลา (hh:mm:ss): 
+    <input type="text" id="timeInput" placeholder="01:20:30">
+    <button onclick="convert()">ตกลง</button>
+
+    <p id="result"></p>
+
+    <script>
+        function convert() {
+            // ดึงค่าจากช่อง input
+            let t = document.getElementById('timeInput').value;
+            
+            // ใช้ split ตัดข้อความด้วยเครื่องหมาย :
+            let part = t.split(':');
+
+            // เช็คว่ากรอกมาครบ 3 ส่วนไหม (ชั่วโมง:นาที:วินาที)
+            if (part.length != 3) {
+                alert('กรุณาใส่รูปแบบ hh:mm:ss ให้ถูกต้อง');
+                return;
+            }
+
+            // ดึงแต่ละส่วนออกมาเก็บในตัวแปร
+            let h = part[0];
+            let m = part[1];
+            let s = part[2];
+
+            // แสดงผลลัพธ์
+            document.getElementById('result').innerHTML = 
+                h + " ชั่วโมง " + m + " นาที " + s + " วินาที";
+        }
+    </script>
+
+</body>
+</html>
